@@ -1,6 +1,6 @@
 {
   "name": "mindmap",
-  "version": "1.2.0",
+  "version": "1.4.1",
   "description": "Generate interactive mind maps from any content — with contradiction detection, gap analysis, source attribution, adaptive layouts, and a persistent knowledge atlas. Outputs interactive React artifacts or portable Markmap files.",
   "author": {
     "name": "0x-man"

@@ -25,9 +25,14 @@ Feed it any content and it produces a **React artifact** with:
 
 ## Installation
 
-### claude.ai — install the `.skill` file
-1. Download `mindmap.skill` from the [Releases](../../releases) page
-2. Drag it into any Claude chat, or go to **Settings → Profile → Custom Skills** and upload it
+### claude.ai (web and desktop)
+1. Download `mindmap.skill` from the [Releases](../../releases) page. It is a ZIP file.
+2. Open the **Plugins** page ([claude.ai/plugins](https://claude.ai/plugins)), choose **Add → Upload plugin**, and select the file.
+   If the file picker doesn't accept `.skill`, rename the file to `mindmap.zip` and try again.
+3. In a chat, just ask for a mind map. To pick the skill by hand, type `/` or choose **+ → Plugins**.
+
+On Team and Enterprise plans, uploading depends on your organization's settings. If **Upload plugin**
+is missing, ask an owner to allow members to add plugins and skills.
 
 ### Claude Code — install the plugin
 ```
@@ -52,6 +57,7 @@ skills/mindmap/                           # Single source of truth
     ├── mindmap-best-practices.md         # Cognitive science, palettes, keyword compression
     ├── export-patterns.md                # SVG/PNG/PDF/Mermaid/Markdown/Embed export code
     ├── layout-engine.md                  # 4 layout algorithms (radial, semicircle, tree, flow)
+    ├── markmap.md                        # Markmap output format
     ├── atlas.html                        # Published Knowledge Atlas page (db-backed)
     ├── atlas-storage.md                  # Chat fallback: window.storage save and atlas
     └── judge-panel.md                    # Multi-agent deep structure mode
@@ -117,18 +123,19 @@ Mind map generation is a single-turn operation. Here's what to expect:
 
 | Component | First map | Follow-ups |
 |-----------|-----------|------------|
-| **Input: SKILL.md** (always loaded) | ~2,300 | ~2,300 |
-| **Input: best-practices reference** | ~2,500 | — (skipped) |
-| **Input: export-patterns reference** | ~1,400 | — (skipped) |
-| **Input: layout-engine reference** | ~1,500 | — (skipped) |
-| **Input: atlas-storage reference** | ~1,800 | — (only when atlas requested) |
+| **Input: SKILL.md** (always loaded) | ~4,500 | ~4,500 |
+| **Input: best-practices reference** (optional) | ~2,500 | — |
 | **Input: your content** (text/PDF) | 1,000–5,000 | 200–1,000 |
 | **Input: system prompt overhead** | ~1,000 | ~1,000 |
-| **Output: response + artifact** | ~5,500 | ~3,000 |
+| **Output: React artifact** (chat) | ~5,500 | ~3,000 |
+| **Output: atlas record** (where Claude can publish artifacts) | ~1,500 | ~1,500 |
 | | | |
-| **Total** | **~15,000–19,000** | **~7,000–8,000** |
+| **Total, React** | **~12,000–18,500** | **~8,500–9,500** |
+| **Total, atlas** | **~8,000–14,500** | **~7,000–8,000** |
 
-**In practice:** The hybrid architecture (prose for content analysis, inline code for rendering) keeps SKILL.md lean at ~2,300 tokens. Reference files are loaded only on first generation, then skipped — saving ~55% on follow-ups. On Claude Pro, this is well within normal usage. On the API, expect ~$0.05–0.12 per first map and ~$0.02–0.04 per follow-up.
+Other references load only when needed: layout switches, extra export formats, Markmap mode, deep mode.
+
+**In practice:** `SKILL.md` stays under the 5,000 tokens Claude Code keeps per skill after a long conversation is compacted, so its rules are never cut. Atlas mode is the cheapest path because Claude writes a data record instead of a whole React component. At Claude Opus 5.5 API prices ($4 / $20 per million input / output tokens), expect roughly $0.07 per atlas map and $0.14 per React map; follow-up edits cost less. Smaller models cost less still.
 
 **What affects cost:**
 - Longer input documents → more input tokens (but output stays ~5K regardless — the skill compresses aggressively)
