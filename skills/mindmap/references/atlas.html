@@ -1,4 +1,10 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Knowledge Atlas</title>
+<meta name="claude:search" content="A private library of saved mind maps shown as a network: each map is a ring of coloured branches, linked to other maps by shared concepts. Open a map to pan, zoom, collapse branches, switch palettes and download it as a Markmap file. Similar to a personal knowledge graph or concept-map library.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -22,6 +28,8 @@
 }
 [hidden]{display:none!important}
 html,body{height:100%}
+body{margin:0}
+:root{color-scheme:light}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.45}
 *{box-sizing:border-box}
 button,select,input{font:inherit;color:inherit}
@@ -86,6 +94,8 @@ svg.canvas.dragging{cursor:grabbing}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+</head>
+<body>
 
 <div class="app">
   <div class="bar">
@@ -369,3 +379,5 @@ else{
 }
 })();
 </script>
+</body>
+</html>

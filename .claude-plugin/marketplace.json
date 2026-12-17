@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Mind Map Generator — interactive knowledge visualization for Claude Code",
-    "version": "1.2.0"
+    "version": "1.4.1"
   },
   "plugins": [
     {
@@ -13,7 +13,12 @@
       "source": "./",
       "description": "Generate interactive mind maps from any content — with contradiction detection, gap analysis, source attribution, adaptive layouts, and a persistent knowledge atlas. Outputs interactive React artifacts or portable Markmap files.",
       "category": "productivity",
-      "tags": ["mindmap", "visualization", "knowledge-management", "markmap"],
+      "tags": [
+        "mindmap",
+        "visualization",
+        "knowledge-management",
+        "markmap"
+      ],
       "strict": false
     }
   ]
